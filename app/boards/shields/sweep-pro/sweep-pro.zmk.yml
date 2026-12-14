@@ -6,7 +6,7 @@ url: https://github.com/ufan/mykeyboard
 requires: [pro_micro]
 exposes: [i2c_oled]
 features:
-  - keys:
+  - keys
 siblings:
   - sweep-pro_left
   - sweep-pro_right
