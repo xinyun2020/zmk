@@ -25,13 +25,13 @@
         tap-ms  = <10>;
         bindings = <&kp LA(M) &kp N1>;
       )
-    
+
       ZMK_MACRO(spc2,
         wait-ms = <0>;
         tap-ms  = <10>;
         bindings = <&kp LA(M) &kp N2>;
       )
-    
+
       ZMK_MACRO(spc3,
         wait-ms = <0>;
         tap-ms  = <10>;
@@ -56,8 +56,8 @@
         bindings = <&kp LC(LS(TAB))>;
       )
     };
-   
-    // custom shift using mod-morph 
+
+    // custom shift using mod-morph
     behaviors {
       cmqus: comma_question {
         compatible = "zmk,behavior-mod-morph";
@@ -80,31 +80,31 @@
     // combos
     combos {
         compatible = "zmk,combos";
-        // right hand 
+        // right hand
         combo_esc {
             timeout-ms = <50>;
             key-positions = <16 17>;
             bindings = <&kp ESC>;
         };
-        
+
          combo_lgui {
             timeout-ms = <50>;
             key-positions = <5 6>;
             bindings = <&kp LGUI>;
         };
-        
+
          combo_fullscreen {
             timeout-ms = <50>;
             key-positions = <25 26>;
             bindings = <&kp F11>;
         };
-        
+
          combo_wkspc_up {
             timeout-ms = <50>;
             key-positions = <9 19>;
             bindings = <&kp LC(UP)>;
         };
-        
+
          combo_wkspc_down {
             timeout-ms = <50>;
             key-positions = <19 29>;
@@ -116,7 +116,7 @@
             key-positions = <7 8>;
             bindings = <&kp LS(LG(UP))>;
         };
-        
+
          combo_win_down {
             timeout-ms = <50>;
             key-positions = <27 28>;
@@ -134,32 +134,32 @@
             key-positions = <9 18>;
             bindings = <&kp LS(LG(RIGHT))>;
         };
- 
+
          combo_rdelete {
             timeout-ms = <50>;
             key-positions = <15 16>;
             bindings = <&kp DELETE>;
         };
- 
-        // left hand 
+
+        // left hand
         combo_zoomin {
             timeout-ms = <50>;
             key-positions = <3 4>;
             bindings = <&kp LC(PLUS)>;
         };
- 
+
         combo_zoomout {
             timeout-ms = <50>;
             key-positions = <23 24>;
             bindings = <&kp LC(MINUS)>;
         };
- 
+
         combo_pgdn {
             timeout-ms = <50>;
             key-positions = <22 23>;
             bindings = <&kp PG_DN>;
         };
- 
+
         combo_pgup {
             timeout-ms = <50>;
             key-positions = <2 3>;
@@ -210,7 +210,7 @@
         //     key-positions = <4 14>;
         //     bindings = <&out OUT_USB>;
         // };
- 
+
         combo_outble {
             timeout-ms = <50>;
             key-positions = <4 14>;

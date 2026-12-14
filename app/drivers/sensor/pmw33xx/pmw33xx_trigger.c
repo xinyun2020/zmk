@@ -52,8 +52,8 @@ static void pmw33xx_thread_cb(const struct device *dev) {
     drv_data->handler(dev, drv_data->trigger);
 
     // Enable once the wall/spam of interrupts is solved
-    if(drv_data->resume_interrupt)
-      setup_int(dev, true);
+    if (drv_data->resume_interrupt)
+        setup_int(dev, true);
 }
 
 #ifdef CONFIG_PMW33XX_TRIGGER_OWN_THREAD
@@ -99,7 +99,7 @@ int pmw33xx_trigger_set(const struct device *dev, const struct sensor_trigger *t
     // already starts working when invoking trigger_set, which may have left-over positions
     // the motion interrupt is not cleared according to the datasheet.
     pmw33xx_reset_motion(dev);
-    
+
     return 0;
 }
 
@@ -110,7 +110,8 @@ int pmw33xx_init_interrupt(const struct device *dev) {
     drv_data->dev = dev;
 
     /* setup isr (interrupt service roution) */
-    gpio_pin_configure(drv_cfg->motswk_spec.port, drv_cfg->motswk_spec.pin, GPIO_INPUT | drv_cfg->motswk_spec.dt_flags);
+    gpio_pin_configure(drv_cfg->motswk_spec.port, drv_cfg->motswk_spec.pin,
+                       GPIO_INPUT | drv_cfg->motswk_spec.dt_flags);
     gpio_init_callback(&drv_data->motswk_gpio_cb, pmw33xx_motswk_gpio_callback,
                        BIT(drv_cfg->motswk_spec.pin));
 

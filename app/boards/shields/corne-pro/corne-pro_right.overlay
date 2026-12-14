@@ -8,26 +8,26 @@
 
 // adjust matrix transform for pepripheral split
 &default_transform {
-	col-offset = <6>;
+    col-offset = <6>;
 };
 
 // setup kscan pins
 &kscan {
   row-gpios
-	  = <&pro_micro 19  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
-		, <&pro_micro 18  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
-		, <&pro_micro 15 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
-		, <&pro_micro 10 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
-		;
+      = <&pro_micro 19  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+        , <&pro_micro 18  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+        , <&pro_micro 15 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+        , <&pro_micro 10 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+        ;
 
-	col-gpios
-		= <&pro_micro  9 GPIO_ACTIVE_HIGH>
-		, <&pro_micro  8 GPIO_ACTIVE_HIGH>
-		, <&pro_micro 16 GPIO_ACTIVE_HIGH>
-		, <&pro_micro 14 GPIO_ACTIVE_HIGH>
-		, <&pro_micro 20 GPIO_ACTIVE_HIGH>
-		, <&pro_micro 21 GPIO_ACTIVE_HIGH>
-		;
+    col-gpios
+        = <&pro_micro  9 GPIO_ACTIVE_HIGH>
+        , <&pro_micro  8 GPIO_ACTIVE_HIGH>
+        , <&pro_micro 16 GPIO_ACTIVE_HIGH>
+        , <&pro_micro 14 GPIO_ACTIVE_HIGH>
+        , <&pro_micro 20 GPIO_ACTIVE_HIGH>
+        , <&pro_micro 21 GPIO_ACTIVE_HIGH>
+        ;
 };
 
 /* display */
@@ -61,5 +61,5 @@
     pwr = [03 00 26 26];
     cdi = <0xd2>;
     tcon = <0x22>;
-  }; 
+  };
 };

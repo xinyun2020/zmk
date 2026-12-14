@@ -48,25 +48,25 @@ With the latest package information, you can now install the base dependencies:
 
 ```sh
 sudo apt install -y \
-	git \
-	wget \
-	autoconf \
-	automake \
-	build-essential \
-	bzip2 \
-	ccache \
-	device-tree-compiler \
-	dfu-util \
-	g++ \
-	gcc \
-	libtool \
-	make \
-	ninja-build \
-	cmake \
-	python3-dev \
-	python3-pip \
-	python3-setuptools \
-	xz-utils
+    git \
+    wget \
+    autoconf \
+    automake \
+    build-essential \
+    bzip2 \
+    ccache \
+    device-tree-compiler \
+    dfu-util \
+    g++ \
+    gcc \
+    libtool \
+    make \
+    ninja-build \
+    cmake \
+    python3-dev \
+    python3-pip \
+    python3-setuptools \
+    xz-utils
 ```
 
 :::note
@@ -88,25 +88,25 @@ With the latest package information, you can now install the base dependencies:
 
 ```sh
 sudo apt install -y \
-	git \
-	wget \
-	autoconf \
-	automake \
-	build-essential \
-	bzip2 \
-	ccache \
-	device-tree-compiler \
-	dfu-util \
-	g++ \
-	gcc \
-	libtool \
-	make \
-	ninja-build \
-	cmake \
-	python3-dev \
-	python3-pip \
-	python3-setuptools \
-	xz-utils
+    git \
+    wget \
+    autoconf \
+    automake \
+    build-essential \
+    bzip2 \
+    ccache \
+    device-tree-compiler \
+    dfu-util \
+    g++ \
+    gcc \
+    libtool \
+    make \
+    ninja-build \
+    cmake \
+    python3-dev \
+    python3-pip \
+    python3-setuptools \
+    xz-utils
 ```
 
 </TabItem>
@@ -129,24 +129,24 @@ With the latest package information, you can now install the base dependencies:
 
 ```sh
 sudo dnf install -y \
-	git \
-	wget \
-	autoconf \
-	automake \
-	bzip2 \
-	ccache \
-	dtc \
-	dfu-util \
-	g++ \
-	gcc \
-	libtool \
-	make \
-	ninja-build \
-	cmake \
-	python3-devel \
-	python3-pip \
-	python3-setuptools \
-	xz
+    git \
+    wget \
+    autoconf \
+    automake \
+    bzip2 \
+    ccache \
+    dtc \
+    dfu-util \
+    g++ \
+    gcc \
+    libtool \
+    make \
+    ninja-build \
+    cmake \
+    python3-devel \
+    python3-pip \
+    python3-setuptools \
+    xz
 ```
 
 </TabItem>
@@ -280,8 +280,8 @@ To build firmwares for the ARM architecture (all supported MCUs/keyboards at thi
 ```
 export ZSDK_VERSION=0.13.2
 wget -q "https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v${ZSDK_VERSION}/zephyr-toolchain-arm-${ZSDK_VERSION}-linux-x86_64-setup.run" && \
-	sh "zephyr-toolchain-arm-${ZSDK_VERSION}-linux-x86_64-setup.run" --quiet -- -d ~/.local/zephyr-sdk-${ZSDK_VERSION} && \
-	rm "zephyr-toolchain-arm-${ZSDK_VERSION}-linux-x86_64-setup.run"
+    sh "zephyr-toolchain-arm-${ZSDK_VERSION}-linux-x86_64-setup.run" --quiet -- -d ~/.local/zephyr-sdk-${ZSDK_VERSION} && \
+    rm "zephyr-toolchain-arm-${ZSDK_VERSION}-linux-x86_64-setup.run"
 ```
 
 The installation will prompt with several questions about installation location, and creating a default `~/.zephyrrc` for you with various variables. The defaults should normally work as expected.
@@ -315,8 +315,8 @@ To build firmwares for the ARM architecture (all supported MCUs/keyboards at thi
 ```
 export ZSDK_VERSION=0.13.2
 wget -q "https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v${ZSDK_VERSION}/zephyr-toolchain-arm-${ZSDK_VERSION}-linux-x86_64-setup.run" && \
-	sh "zephyr-toolchain-arm-${ZSDK_VERSION}-linux-x86_64-setup.run" --quiet -- -d ~/.local/zephyr-sdk-${ZSDK_VERSION} && \
-	rm "zephyr-toolchain-arm-${ZSDK_VERSION}-linux-x86_64-setup.run"
+    sh "zephyr-toolchain-arm-${ZSDK_VERSION}-linux-x86_64-setup.run" --quiet -- -d ~/.local/zephyr-sdk-${ZSDK_VERSION} && \
+    rm "zephyr-toolchain-arm-${ZSDK_VERSION}-linux-x86_64-setup.run"
 ```
 
 The installation will prompt with several questions about installation location, and creating a default `~/.zephyrrc` for you with various variables. The defaults should normally work as expected.

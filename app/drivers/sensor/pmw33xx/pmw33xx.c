@@ -206,27 +206,25 @@ void pmw33xx_reset_motion(const struct device *dev) {
 
 #if IS_ENABLED(CONFIG_SENSOR_LOG_LEVEL_DBG)
 void pmw33xx_print_registers(const struct device *dev) {
-  LOG_DBG("print important regiter values of pmw33xx:");
+    LOG_DBG("print important regiter values of pmw33xx:");
 
-  uint8_t val;
-  int err;
+    uint8_t val;
+    int err;
 
-  // pid, rid
-  err = pmw33xx_read_reg(dev, PMW33XX_REG_PID, &val);
-  if (err) {
-    LOG_ERR("couldn't read register 0x%x", PMW33XX_REG_PID);
-  }
-  else {
-    LOG_DBG("pmw33xx pid: 0x%x", val);
-  }
+    // pid, rid
+    err = pmw33xx_read_reg(dev, PMW33XX_REG_PID, &val);
+    if (err) {
+        LOG_ERR("couldn't read register 0x%x", PMW33XX_REG_PID);
+    } else {
+        LOG_DBG("pmw33xx pid: 0x%x", val);
+    }
 
-  err = pmw33xx_read_reg(dev, PMW33XX_REG_REV_ID, &val);
-  if (err) {
-    LOG_ERR("couldn't read register 0x%x", PMW33XX_REG_REV_ID);
-  }
-  else {
-    LOG_DBG("pmw33xx vid: 0x%x", val);
-  }
+    err = pmw33xx_read_reg(dev, PMW33XX_REG_REV_ID, &val);
+    if (err) {
+        LOG_ERR("couldn't read register 0x%x", PMW33XX_REG_REV_ID);
+    } else {
+        LOG_DBG("pmw33xx vid: 0x%x", val);
+    }
 }
 #endif
 
@@ -411,7 +409,6 @@ static int pmw33xx_init(const struct device *dev) {
         return -EIO;
     }
 
-
 #ifdef CONFIG_PMW33XX_TRIGGER
     if (pmw33xx_init_interrupt(dev) < 0) {
         LOG_DBG("Failed to initialize interrupt!");
@@ -424,16 +421,17 @@ static int pmw33xx_init(const struct device *dev) {
 
 #define PMW33XX_DATA_SPI(n)                                                                        \
     {                                                                                              \
-      .cs_ctrl = {},                                                    \
-.resume_interrupt = false,}
+        .cs_ctrl = {},                                                                             \
+        .resume_interrupt = false,                                                                 \
+    }
 
 #define PMW33XX_SPI_CFG(n)                                                                         \
     (&(struct pmw33xx_spi_cfg){                                                                    \
         .spi_conf =                                                                                \
             {                                                                                      \
                 .frequency = DT_INST_PROP(n, spi_max_frequency),                                   \
-                .operation =                                                                       \
-                (SPI_WORD_SET(8) | SPI_TRANSFER_MSB | SPI_OP_MODE_MASTER | SPI_MODE_CPOL | SPI_MODE_CPHA), \
+                .operation = (SPI_WORD_SET(8) | SPI_TRANSFER_MSB | SPI_OP_MODE_MASTER |            \
+                              SPI_MODE_CPOL | SPI_MODE_CPHA),                                      \
                 .slave = DT_INST_REG_ADDR(n),                                                      \
             },                                                                                     \
         .cs_spec = PMW33XX_GPIO_DT_SPEC_GET_BY_IDX(DT_DRV_INST(n), cs_gpios, 0),                   \
@@ -447,14 +445,13 @@ static int pmw33xx_init(const struct device *dev) {
     }
 
 #define PMW33XX_CONFIG_SPI(n)                                                                      \
-    {                                                                                              \
-        .bus_name = DT_INST_BUS_LABEL(n), .bus_init = pmw33xx_spi_init,                            \
-        .bus_cfg = {.spi_cfg = PMW33XX_SPI_CFG(n)},                                                \
-        .disable_rest = DT_INST_NODE_HAS_PROP(n, disable_rest),                                    \
-        .cpi = COND_CODE_0(DT_INST_NODE_HAS_PROP(n, cpi), (0), (DT_INST_PROP(n, cpi)))                    \
-            COND_CODE_1(CONFIG_PMW33XX_TRIGGER,                                                    \
-                        (, PMW33XX_GPIO_DT_SPEC_GET_BY_IDX(DT_DRV_INST(n), motswk_gpios, 0)), ())  \
-    }
+    {.bus_name = DT_INST_BUS_LABEL(n),                                                             \
+     .bus_init = pmw33xx_spi_init,                                                                 \
+     .bus_cfg = {.spi_cfg = PMW33XX_SPI_CFG(n)},                                                   \
+     .disable_rest = DT_INST_NODE_HAS_PROP(n, disable_rest),                                       \
+     .cpi = COND_CODE_0(DT_INST_NODE_HAS_PROP(n, cpi), (0), (DT_INST_PROP(n, cpi)))                \
+         COND_CODE_1(CONFIG_PMW33XX_TRIGGER,                                                       \
+                     (, PMW33XX_GPIO_DT_SPEC_GET_BY_IDX(DT_DRV_INST(n), motswk_gpios, 0)), ())}
 
 #define PMW33XX_INST(n)                                                                            \
     static struct pmw33xx_data pmw33xx_data_##n = PMW33XX_DATA_SPI(n);                             \
