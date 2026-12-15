@@ -3,7 +3,6 @@
 description: |
   Sensor driver for the pixart PMW33XX optical mouse sensor supports 3360 built in, and 3389 with external srom
 compatible: "pixart,pmw33xx"
-
 include: spi-device.yaml
 
 properties:

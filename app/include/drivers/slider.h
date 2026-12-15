@@ -17,15 +17,15 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-  struct slider_data {
+struct slider_data {
     kscan_slider_callback_t callback; // callback to process when slider mode is enabled
-    uint8_t     id; // needed when multiple sliders exist to get the corresponding behavior
+    uint8_t id; // needed when multiple sliders exist to get the corresponding behavior
     uint8_t step;
     int16_t delta_position;
     int16_t acc_position;
     int64_t pre_ts;
-    int     delta_time;
-  };
+    int delta_time;
+};
 
 #ifdef __cplusplus
 }

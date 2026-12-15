@@ -31,21 +31,21 @@
         tap-ms  = <10>;
         bindings = <&kp LA(M) &kp N1>;
       )
-    
+
       ZMK_MACRO(spc2,
         wait-ms = <0>;
         tap-ms  = <10>;
         bindings = <&kp LA(M) &kp N2>;
       )
-    
+
       ZMK_MACRO(spc3,
         wait-ms = <0>;
         tap-ms  = <10>;
         bindings = <&kp LA(M) &kp N3>;
       )
     };
-   
-    // custom shift using mod-morph 
+
+    // custom shift using mod-morph
     // behaviors {
     //   cmqus: comma_question {
     //     compatible = "zmk,behavior-mod-morph";
@@ -67,31 +67,31 @@
     // combos
     combos {
         compatible = "zmk,combos";
-        // right hand 
+        // right hand
         combo_esc {
             timeout-ms = <50>;
             key-positions = <19 20>;
             bindings = <&kp ESC>;
         };
-        
+
          combo_lgui {
             timeout-ms = <50>;
             key-positions = <6 7>;
             bindings = <&kp LGUI>;
         };
-        
+
          combo_fullscreen {
             timeout-ms = <50>;
             key-positions = <30 31>;
             bindings = <&kp F11>;
         };
-        
+
          combo_wkspc_up {
             timeout-ms = <50>;
             key-positions = <11 23>;
             bindings = <&kp LC(UP)>;
         };
-        
+
          combo_wkspc_down {
             timeout-ms = <50>;
             key-positions = <23 35>;
@@ -103,7 +103,7 @@
             key-positions = <9 10>;
             bindings = <&kp LS(LG(UP))>;
         };
-        
+
          combo_win_down {
             timeout-ms = <50>;
             key-positions = <33 34>;
@@ -121,32 +121,32 @@
             key-positions = <22 23>;
             bindings = <&kp LS(LG(RIGHT))>;
         };
- 
+
          combo_rdelete {
             timeout-ms = <50>;
             key-positions = <18 19>;
             bindings = <&kp DELETE>;
         };
- 
-        // left hand 
+
+        // left hand
         combo_zoomin {
             timeout-ms = <50>;
             key-positions = <4 5>;
             bindings = <&kp LC(PLUS)>;
         };
- 
+
         combo_zoomout {
             timeout-ms = <50>;
             key-positions = <28 29>;
             bindings = <&kp LC(MINUS)>;
         };
- 
+
         combo_pgdn {
             timeout-ms = <50>;
             key-positions = <27 28>;
             bindings = <&kp PG_DN>;
         };
- 
+
         combo_pgup {
             timeout-ms = <50>;
             key-positions = <3 4>;
@@ -269,7 +269,7 @@
    &kp TAB    &kp N1       &kp N2       &kp N3       &kp N4       &kp N5         &kp N6   &kp N7   &kp N8 &kp N9    &kp N0 &kp BSPC
    &bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4   &kp LEFT &kp DOWN &kp UP &kp RIGHT &trans &trans
    &kp LSHFT  &trans       &trans       &trans       &trans       &trans         &trans   &trans   &trans &trans    &trans &trans
-                          	        &kp LGUI     &trans       &kp SPACE      &kp RET  &trans   &kp RALT
+                                    &kp LGUI     &trans       &kp SPACE      &kp RET  &trans   &kp RALT
                         >;
                 };
 
@@ -284,7 +284,7 @@
    &kp  TAB  &kp EXCL &kp AT &kp HASH &kp DLLR &kp PRCNT   &kp CARET &kp AMPS  &kp KP_MULTIPLY &kp LPAR &kp RPAR &kp BSPC
    &kp LCTRL &trans   &trans &trans   &trans   &trans      &kp MINUS &kp EQUAL &kp LBKT        &kp RBKT &kp BSLH &kp GRAVE
    &kp LSHFT &trans   &trans &trans   &trans   &trans      &kp UNDER &kp PLUS  &kp LBRC        &kp RBRC &kp PIPE &kp TILDE
-                    	     &kp LGUI &trans   &kp SPACE   &kp RET   &trans    &kp RALT
+                             &kp LGUI &trans   &kp SPACE   &kp RET   &trans    &kp RALT
                         >;
                 };
         };

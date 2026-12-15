@@ -386,7 +386,8 @@ static int il0323_init(const struct device *dev) {
     /*     return -EIO; */
     /* } */
 
-    /* gpio_pin_configure(driver->reset, IL0323_RESET_PIN, GPIO_OUTPUT_INACTIVE | IL0323_RESET_FLAGS); */
+    /* gpio_pin_configure(driver->reset, IL0323_RESET_PIN, GPIO_OUTPUT_INACTIVE |
+     * IL0323_RESET_FLAGS); */
 
     driver->dc = device_get_binding(IL0323_DC_CNTRL);
     if (driver->dc == NULL) {

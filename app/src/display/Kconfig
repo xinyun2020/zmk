@@ -5,8 +5,8 @@ menuconfig ZMK_DISPLAY
     bool "Enable ZMK Display"
     select DISPLAY
     select LVGL
-	select LVGL_THEMES
-	select LVGL_THEME_MONO
+    select LVGL_THEMES
+    select LVGL_THEME_MONO
 
     imply LV_CONF_MINIMAL
 
@@ -82,7 +82,7 @@ if ZMK_DISPLAY_STATUS_SCREEN_BUILT_IN
 
 config LV_FONT_MONTSERRAT_16
     default y
-    
+
 choice LV_FONT_DEFAULT
     default LV_FONT_DEFAULT_MONTSERRAT_16
 

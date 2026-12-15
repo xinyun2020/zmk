@@ -9,9 +9,8 @@
 #include <dt-bindings/zmk/mouse.h>
 
 #define SCROLL_DIV_FACTOR 5
-#define SCROLL_LAYER_INDEX COND_CODE_0(DT_INST_NODE_HAS_PROP(0, scroll_layer), (255), \
-                                       (DT_INST_PROP(0, scroll_layer)))
-
+#define SCROLL_LAYER_INDEX                                                                         \
+    COND_CODE_0(DT_INST_NODE_HAS_PROP(0, scroll_layer), (255), (DT_INST_PROP(0, scroll_layer)))
 
 /* #if IS_ENABLED(CONFIG_SENSOR_LOG_LEVEL_DBG) */
 // in us
@@ -32,54 +31,54 @@ LOG_MODULE_REGISTER(trackpad, CONFIG_SENSOR_LOG_LEVEL);
 
 /* update and send report */
 static int64_t trackpad_update_handler(struct k_work *work) {
-/* #if IS_ENABLED(CONFIG_SENSOR_LOG_LEVEL_DBG) */
-  int64_t start_time = k_ticks_to_us_floor64(k_uptime_ticks());
-/* #endif */
+    /* #if IS_ENABLED(CONFIG_SENSOR_LOG_LEVEL_DBG) */
+    int64_t start_time = k_ticks_to_us_floor64(k_uptime_ticks());
+    /* #endif */
 
-  // remaining scroll from last update
-  static int8_t scroll_ver_rem = 0, scroll_hor_rem = 0;
-  uint8_t button;
-  static uint8_t last_button = 0;
-  static uint8_t last_pressed = 0;
+    // remaining scroll from last update
+    static int8_t scroll_ver_rem = 0, scroll_hor_rem = 0;
+    uint8_t button;
+    static uint8_t last_button = 0;
+    static uint8_t last_pressed = 0;
 
-  // update report with latest position
-  zmk_hid_mouse_movement_set(0, 0);
-  zmk_hid_mouse_scroll_set(0, 0);
+    // update report with latest position
+    zmk_hid_mouse_movement_set(0, 0);
+    zmk_hid_mouse_scroll_set(0, 0);
 
-  const uint8_t layer = zmk_keymap_highest_layer_active();
-  if (layer == SCROLL_LAYER_INDEX) {   // lower
-    const int16_t total_hor = dx.val1 + scroll_hor_rem, total_ver = -(dy.val1 + scroll_ver_rem);
-    scroll_hor_rem = total_hor % SCROLL_DIV_FACTOR;
-    scroll_ver_rem = total_ver % SCROLL_DIV_FACTOR;
-    zmk_hid_mouse_scroll_update(total_hor / SCROLL_DIV_FACTOR, total_ver / SCROLL_DIV_FACTOR);
-    button = RCLK;
-  } else {
-    zmk_hid_mouse_movement_update(CLAMP(dx.val1, INT8_MIN, INT8_MAX), CLAMP(dy.val1, INT8_MIN, INT8_MAX));
-    button = LCLK;
-  }
+    const uint8_t layer = zmk_keymap_highest_layer_active();
+    if (layer == SCROLL_LAYER_INDEX) { // lower
+        const int16_t total_hor = dx.val1 + scroll_hor_rem, total_ver = -(dy.val1 + scroll_ver_rem);
+        scroll_hor_rem = total_hor % SCROLL_DIV_FACTOR;
+        scroll_ver_rem = total_ver % SCROLL_DIV_FACTOR;
+        zmk_hid_mouse_scroll_update(total_hor / SCROLL_DIV_FACTOR, total_ver / SCROLL_DIV_FACTOR);
+        button = RCLK;
+    } else {
+        zmk_hid_mouse_movement_update(CLAMP(dx.val1, INT8_MIN, INT8_MAX),
+                                      CLAMP(dy.val1, INT8_MIN, INT8_MAX));
+        button = LCLK;
+    }
 
-  if (!last_pressed && btn.val1) {
-    zmk_hid_mouse_buttons_press(button);
-    last_button = button;
-  } else if (last_pressed && !btn.val1) {
-    zmk_hid_mouse_buttons_release(last_button);
-  }
-  // send the report to host
-  zmk_endpoints_send_mouse_report();
-  last_pressed = btn.val1;
+    if (!last_pressed && btn.val1) {
+        zmk_hid_mouse_buttons_press(button);
+        last_button = button;
+    } else if (last_pressed && !btn.val1) {
+        zmk_hid_mouse_buttons_release(last_button);
+    }
+    // send the report to host
+    zmk_endpoints_send_mouse_report();
+    last_pressed = btn.val1;
 
-/* #if IS_ENABLED(CONFIG_SENSOR_LOG_LEVEL_DBG) */
-  return start_time = k_ticks_to_us_floor64(k_uptime_ticks()) - start_time;
-/* #else */
-/*   return 0; */
-/* #endif */
+    /* #if IS_ENABLED(CONFIG_SENSOR_LOG_LEVEL_DBG) */
+    return start_time = k_ticks_to_us_floor64(k_uptime_ticks()) - start_time;
+    /* #else */
+    /*   return 0; */
+    /* #endif */
 }
 
 static void handle_trackpad(const struct device *dev, const struct sensor_trigger *trig) {
-  current_interrupt_time = k_ticks_to_us_floor64(k_uptime_ticks());
-  interrupt_interval = current_interrupt_time - last_interrupt_time;
-  idle_interval = current_interrupt_time - time_buffer;
-
+    current_interrupt_time = k_ticks_to_us_floor64(k_uptime_ticks());
+    interrupt_interval = current_interrupt_time - last_interrupt_time;
+    idle_interval = current_interrupt_time - time_buffer;
 
     int ret = sensor_sample_fetch(dev);
     if (ret < 0) {
@@ -108,7 +107,7 @@ static void handle_trackpad(const struct device *dev, const struct sensor_trigge
     time_buffer = k_ticks_to_us_floor64(k_uptime_ticks());
     handler_duration = time_buffer - current_interrupt_time;
 
-    LOG_INF("interrupt interval (us): %lld ; idle: %lld ; handler time cost: %lld",\
+    LOG_INF("interrupt interval (us): %lld ; idle: %lld ; handler time cost: %lld",
             interrupt_interval, idle_interval, handler_duration);
     LOG_INF("Send report time cost: %lld; Position: %d %d", send_report_duration, dx.val1, dy.val1);
     last_interrupt_time = current_interrupt_time;

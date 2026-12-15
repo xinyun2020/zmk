@@ -61,13 +61,13 @@ config ZMK_BHV_PD_DIR_TIME_WINDOW
 endif # ZMK_POINT_DEVICE
 
 config ZMK_SLIDERS
-	bool
-	default $(dt_compat_enabled,$(DT_COMPAT_ZMK_KEYMAP_SLIDERS))
+    bool
+    default $(dt_compat_enabled,$(DT_COMPAT_ZMK_KEYMAP_SLIDERS))
   select ZMK_POINT_DEVICE
 
 config ZMK_TRACKBALLS
-	bool
-	default $(dt_compat_enabled,$(DT_COMPAT_ZMK_KEYMAP_TRACKBALLS))
+    bool
+    default $(dt_compat_enabled,$(DT_COMPAT_ZMK_KEYMAP_TRACKBALLS))
   select ZMK_POINT_DEVICE
 
 if ZMK_TRACKBALLS

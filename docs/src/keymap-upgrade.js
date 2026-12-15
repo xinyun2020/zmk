@@ -28,29 +28,29 @@ export function upgradeKeymap(text) {
   return applyEdits(text, edits);
 }
 
-class TextEdit {
-  /**
-   * Creates a text edit to replace a range or node with new text.
-   * Construct with one of:
-   *
-   * * `Edit(startIndex, endIndex, newText)`
-   * * `Edit(node, newText)`
-   */
-  constructor(startIndex, endIndex, newText) {
-    if (typeof startIndex !== "number") {
-      const node = startIndex;
-      newText = endIndex;
-      startIndex = node.startIndex;
-      endIndex = node.endIndex;
-    }
-
-    /** @type number */
-    this.startIndex = startIndex;
-    /** @type number */
-    this.endIndex = endIndex;
-    /** @type string */
-    this.newText = newText;
+/**
+ * Creates a text edit to replace a range or node with new text.
+ * Construct with one of:
+ *
+ * * `TextEdit(startIndex, endIndex, newText)`
+ * * `TextEdit(node, newText)`
+ */
+function TextEdit(startIndex, endIndex, newText) {
+  if (typeof startIndex !== "number") {
+    const node = startIndex;
+    newText = endIndex;
+    startIndex = node.startIndex;
+    endIndex = node.endIndex;
   }
+
+  return {
+    /** @type number */
+    startIndex,
+    /** @type number */
+    endIndex,
+    /** @type string */
+    newText,
+  };
 }
 
 /**

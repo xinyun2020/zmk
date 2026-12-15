@@ -148,9 +148,9 @@ Once you have your `led_strip` properly defined you need to add it to the root d
 
 ```
 / {
-	chosen {
-		zmk,underglow = &led_strip;
-	};
+    chosen {
+        zmk,underglow = &led_strip;
+    };
 };
 ```
 

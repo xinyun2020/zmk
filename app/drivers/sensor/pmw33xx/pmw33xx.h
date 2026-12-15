@@ -42,7 +42,7 @@
 #define PMW33XX_OPMODE_REST2 (0b10 << 1)
 #define PMW33XX_OPMODE_REST3 (0b11 << 1)
 
-// todo: 
+// todo:
 #define PMW33XX_REG_BURST 0x50
 /* SROM Registers */
 #define PMW33XX_REG_SROM_EN 0x13
@@ -50,8 +50,8 @@
 #define PMW33XX_REG_SROM_BURST 0x62
 
 /* SROM CMDs */
-#define PMW33XX_SROM_CRC_CMD 0x15 // self-test
-#define PMW33XX_SROM_DWNLD_CMD 0x1D // init downlaod
+#define PMW33XX_SROM_CRC_CMD 0x15         // self-test
+#define PMW33XX_SROM_DWNLD_CMD 0x1D       // init downlaod
 #define PMW33XX_SROM_DWNLD_START_CMD 0x18 // start download
 
 /* CPI Registers */
@@ -120,7 +120,7 @@ struct pmw33xx_data {
     int16_t dx;
     int16_t dy;
 
-  bool resume_interrupt;
+    bool resume_interrupt;
 
     const struct pmw33xx_transfer_function *hw_tf;
 
