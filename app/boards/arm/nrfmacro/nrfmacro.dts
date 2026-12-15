@@ -221,6 +221,7 @@
 
     oled: ssd1306@3c {
         compatible = "solomon,ssd1306fb";
+        status = "disabled";
         reg = <0x3c>;
         label = "DISPLAY";
         width = <128>;
