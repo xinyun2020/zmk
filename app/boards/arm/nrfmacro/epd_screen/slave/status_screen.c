@@ -49,7 +49,7 @@ lv_obj_t *zmk_display_status_screen() {
     // 1. a product mark line (sweep-pro)
 #if IS_ENABLED(CONFIG_NRFMACRO_SCREEN_MARK_LOGO)
     lv_obj_t *marklogo_icon;
-    marklogo_icon = lv_img_create(screen, NULL);
+    marklogo_icon = lv_img_create(screen);
     lv_img_set_src(marklogo_icon, &marklogo);
     lv_obj_align(marklogo_icon, LV_ALIGN_BOTTOM_MID, CONFIG_NRFMACRO_SCREEN_LEFT_MARGIN,
                  -CONFIG_NRFMACRO_SCREEN_BOTTOM_MARGIN);
@@ -57,7 +57,7 @@ lv_obj_t *zmk_display_status_screen() {
     // 2. a product logo
 #if IS_ENABLED(CONFIG_NRFMACRO_SCREEN_STANDARD_LOGO)
     lv_obj_t *stdlogo_icon;
-    stdlogo_icon = lv_img_create(screen, NULL);
+    stdlogo_icon = lv_img_create(screen);
     lv_img_set_src(stdlogo_icon, &stdlogo);
     lv_obj_align(stdlogo_icon, LV_ALIGN_BOTTOM_MID, 0,
                  -28 - CONFIG_NRFMACRO_SCREEN_BOTTOM_MARGIN);
@@ -65,7 +65,7 @@ lv_obj_t *zmk_display_status_screen() {
     // 3. configurable personal logo, which can replace the product logo
 #if IS_ENABLED(CONFIG_NRFMACRO_SCREEN_CUSTOM_LOGO)
     lv_obj_t *customlogo_icon;
-    customlogo_icon = lv_img_create(screen, NULL);
+    customlogo_icon = lv_img_create(screen);
     lv_img_set_src(customlogo_icon, &customlogo);
     lv_obj_align(customlogo_icon, LV_ALIGN_BOTTOM_MID, 0,
                  -28 - CONFIG_NRFMACRO_SCREEN_BOTTOM_MARGIN);

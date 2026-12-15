@@ -52,7 +52,7 @@ lv_obj_t *zmk_display_status_screen() {
                  -5);
 
     lv_obj_t *LayersHeading;
-    LayersHeading = lv_img_create(screen, NULL);
+    LayersHeading = lv_img_create(screen);
     lv_obj_align(LayersHeading, LV_ALIGN_BOTTOM_MID, 8, 5);
     lv_img_set_src(LayersHeading, &layers);
 #endif

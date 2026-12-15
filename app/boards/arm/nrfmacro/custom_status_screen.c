@@ -55,14 +55,14 @@ lv_obj_t *zmk_display_status_screen() {
 
 #if IS_ENABLED(CONFIG_NRFMACRO_SHIELD_SLAVE)
     lv_obj_t *zenlogo_icon;
-    zenlogo_icon = lv_img_create(screen, NULL);
+    zenlogo_icon = lv_img_create(screen);
     lv_img_set_src(zenlogo_icon, &zenlogo);
     lv_obj_align(zenlogo_icon, LV_ALIGN_BOTTOM_MID, 2, -5);
 #endif
 
 #if IS_ENABLED(CONFIG_NRFMACRO_SHIELD_MASTER)
     lv_obj_t *LayersHeading;
-    LayersHeading = lv_img_create(screen, NULL);
+    LayersHeading = lv_img_create(screen);
     lv_obj_align(LayersHeading, LV_ALIGN_BOTTOM_MID, 8, 5);
     lv_img_set_src(LayersHeading, &layers2);
 #endif
