@@ -31,7 +31,7 @@ static struct zmk_widget_peripheral_status peripheral_status_widget;
 lv_obj_t *zmk_display_status_screen() {
     lv_obj_t *screen;
 
-    screen = lv_obj_create(NULL, NULL);
+    screen = lv_obj_create(NULL);
 
 #if IS_ENABLED(CONFIG_CUSTOM_WIDGET_BATTERY_STATUS)
     zmk_widget_battery_status_init(&battery_status_widget, screen);
