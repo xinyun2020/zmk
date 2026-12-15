@@ -71,7 +71,7 @@ static void update_state() {
 int zmk_widget_layer_status_init(struct zmk_widget_layer_status *widget, lv_obj_t *parent) {
     layer_status_init();
     update_state();
-    widget->obj = lv_label_create(parent, NULL);
+    widget->obj = lv_label_create(parent);
     lv_obj_add_style(widget->obj, LV_LABEL_PART_MAIN, &label_style);
     set_layer_symbol(widget->obj);
     sys_slist_append(&widgets, &widget->node);

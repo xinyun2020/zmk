@@ -137,7 +137,7 @@ static void update_state() {
 int zmk_widget_output_status_init(struct zmk_widget_output_status *widget, lv_obj_t *parent) {
     output_status_init();
     update_state();
-    // widget->obj = lv_label_create(parent, NULL);
+    // widget->obj = lv_label_create(parent);
     widget->obj = lv_img_create(parent, NULL);
 
     set_status_symbol(widget->obj);

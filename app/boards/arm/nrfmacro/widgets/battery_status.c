@@ -118,9 +118,9 @@ void set_battery_symbol(lv_obj_t *icon) {
 
 int zmk_widget_battery_status_init(struct zmk_widget_battery_status *widget, lv_obj_t *parent) {
     battery_status_init();
-    // widget->obj = lv_label_create(parent, NULL);
+    // widget->obj = lv_label_create(parent);
     widget->obj = lv_img_create(parent, NULL);
-    // widget->obj2 = lv_label_create(parent, NULL);
+    // widget->obj2 = lv_label_create(parent);
     lv_obj_add_style(widget->obj, LV_LABEL_PART_MAIN, &label_style);
 
     // lv_obj_set_size(widget->obj, 40, 15);
