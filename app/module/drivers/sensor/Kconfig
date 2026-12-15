@@ -7,6 +7,8 @@ rsource "battery/Kconfig"
 rsource "ec11/Kconfig"
 rsource "max17048/Kconfig"
 
+rsource "pmw3610/Kconfig"
+
 rsource "encoder_mock/Kconfig"
 
 endif # SENSOR
