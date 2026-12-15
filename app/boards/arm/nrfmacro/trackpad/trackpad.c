@@ -1,12 +1,12 @@
 #define DT_DRV_COMPAT cirque_pinnacle
 
-#include <drivers/sensor.h>
-#include <logging/log.h>
+#include <zephyr/drivers/sensor.h>
+#include <zephyr/logging/log.h>
 
 #include <zmk/hid.h>
 #include <zmk/endpoints.h>
 #include <zmk/keymap.h>
-#include <dt-bindings/zmk/mouse.h>
+#include <zephyr/dt-bindings/zmk/mouse.h>
 
 #define SCROLL_DIV_FACTOR 5
 #define SCROLL_LAYER_INDEX                                                                         \

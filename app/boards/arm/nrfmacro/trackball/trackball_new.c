@@ -9,12 +9,12 @@
 #include <pixart/pmw3610/pmw3610.h>
 #endif
 
-#include <logging/log.h>
+#include <zephyr/logging/log.h>
 #include <zmk/hid.h>
 #include <zmk/endpoints.h>
 #include <zmk/keymap.h>
 #include <zmk/mouse.h>
-#include <dt-bindings/zmk/mouse.h>
+#include <zephyr/dt-bindings/zmk/mouse.h>
 
 #include <zmk/event_manager.h>
 #include <zmk/events/endpoint_selection_changed.h>
