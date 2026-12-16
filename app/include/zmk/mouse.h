@@ -6,8 +6,8 @@
 
 #pragma once
 
-#include <zephyr.h>
-#include <dt-bindings/zmk/mouse.h>
+#include <zephyr/kernel.h>
+#include <zephyr/dt-bindings/zmk/mouse.h>
 
 typedef uint16_t zmk_mouse_button_flags_t;
 typedef uint16_t zmk_mouse_button_t;
