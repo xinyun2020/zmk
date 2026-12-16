@@ -123,6 +123,7 @@ config ZMK_USB
     depends on (!ZMK_SPLIT || (ZMK_SPLIT && ZMK_SPLIT_ROLE_CENTRAL))
     select USB
     select USB_DEVICE_STACK
+    select USB_HID_DEVICE
     select USB_DEVICE_HID
 
 config ZMK_USB_BOOT
