@@ -18,7 +18,7 @@
 #include <zmk/endpoints.h>
 #include <zmk/keymap.h>
 #include <zmk/mouse.h>
-#include <zephyr/dt-bindings/zmk/mouse.h>
+#include <dt-bindings/zmk/mouse.h>
 #include <zephyr/drivers/kscan.h>
 
 #if defined(CONFIG_CAP1203_MIX_MODE) || defined(CONFIG_CAP1203_SLIDER_MODE)
