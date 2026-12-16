@@ -1,7 +1,7 @@
 #ifndef ZEPHYR_INCLUDE_PMW3610_H_
 #define ZEPHYR_INCLUDE_PMW3610_H_
 
-#include "../pixart.h"
+#include "pixart.h"
 
 /**
  * @file pmw3610.h
