@@ -60,6 +60,16 @@ config NRFMACRO_SHIELD_SLAVE
   bool "Slave side (peripheral to master)"
 endchoice
 
+# map the board role choice onto ZMK's split role so the halves link correctly
+if NRFMACRO_SHIELD_SLAVE
+config ZMK_SPLIT_ROLE_CENTRAL
+  default n
+endif
+if NRFMACRO_SHIELD_MASTER
+config ZMK_SPLIT_ROLE_CENTRAL
+  default y
+endif
+
 # Rotate the display screen 180 degree (upside down)
 config NRFMACRO_ROTATE_SCREEN
   bool "rotate the display screen upside down"
