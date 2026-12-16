@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: MIT
 
 zephyr_library_amend()
+# this driver reaches the app's headers (zmk/hid.h, zmk/endpoints.h)
+zephyr_include_directories(${APPLICATION_SOURCE_DIR}/include)
 
 zephyr_library_sources_ifdef(CONFIG_ZMK_KSCAN_GPIO_DRIVER kscan_gpio.c)
 zephyr_library_sources_ifdef(CONFIG_ZMK_KSCAN_GPIO_MATRIX kscan_gpio_matrix.c)
