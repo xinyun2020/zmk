@@ -8,9 +8,9 @@
 
 #include <zephyr/kernel.h>
 #include <dt-bindings/zmk/mouse.h>
+#include <zmk/pointing.h>
 
-typedef uint16_t zmk_mouse_button_flags_t;
-typedef uint16_t zmk_mouse_button_t;
+/* the button types live in zmk/pointing.h on this base (uint8_t flags) */
 
 struct mouse_config {
     int delay_ms;
