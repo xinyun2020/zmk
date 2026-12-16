@@ -32,6 +32,11 @@ struct behavior_point_device_incremental_config {
     bool smoothing; // todo
 };
 
+struct behavior_point_device_incremental_data {
+    int32_t remainder_x;
+    int32_t remainder_y;
+};
+
 static int behavior_point_device_incremental_init(const struct device *dev) { return 0; };
 
 static int on_pd_binding_triggered(struct zmk_behavior_binding *binding, int16_t dx, int16_t dy,
@@ -60,16 +65,23 @@ static int on_pd_binding_triggered(struct zmk_behavior_binding *binding, int16_t
         break;
     }
 
-    //
+    struct behavior_point_device_incremental_data *data = dev->data;
+
     switch (cfg->scale_mode) {
     case MULTIPLIER:
         x = x * cfg->scale_factor;
         y = y * cfg->scale_factor;
         break;
-    case DIVIDOR:
-        x = x / cfg->scale_factor;
-        y = y / cfg->scale_factor;
+    case DIVIDOR: {
+        /* Preserve sub-divisor deltas so slow, precise motion isn't discarded. */
+        int32_t scaled_x = (int32_t)x + data->remainder_x;
+        int32_t scaled_y = (int32_t)y + data->remainder_y;
+        x = scaled_x / cfg->scale_factor;
+        y = scaled_y / cfg->scale_factor;
+        data->remainder_x = scaled_x - (int32_t)x * cfg->scale_factor;
+        data->remainder_y = scaled_y - (int32_t)y * cfg->scale_factor;
         break;
+    }
     default:
         LOG_ERR("unsupported scale mode %d", cfg->scale_mode);
         return -ENOTSUP;
@@ -102,9 +114,10 @@ static const struct behavior_driver_api behavior_point_device_incremental_driver
         .scale_factor = DT_INST_PROP(n, scale_factor),                                             \
         .smoothing = DT_INST_PROP(n, smoothing),                                                   \
     };                                                                                             \
-    DEVICE_DT_INST_DEFINE(n, behavior_point_device_incremental_init, NULL, NULL,                   \
-                          &behavior_pd_incr_config_##n, APPLICATION,                               \
-                          CONFIG_KERNEL_INIT_PRIORITY_DEFAULT,                                     \
+    static struct behavior_point_device_incremental_data behavior_pd_incr_data_##n;                \
+    DEVICE_DT_INST_DEFINE(n, behavior_point_device_incremental_init, NULL,                         \
+                          &behavior_pd_incr_data_##n, &behavior_pd_incr_config_##n,                \
+                          APPLICATION, CONFIG_KERNEL_INIT_PRIORITY_DEFAULT,                      \
                           &behavior_point_device_incremental_driver_api);
 
 DT_INST_FOREACH_STATUS_OKAY(KP_INST)
