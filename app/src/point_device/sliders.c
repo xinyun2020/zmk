@@ -41,7 +41,7 @@ void zmk_slider_process_msgq(struct k_work *item) {
                                                            .dx = msg.dPos,
                                                            .dy = msg.dPos,
                                                            .dt = msg.dT,
-                                                           .update_time = k_uptime_get()}));
+                                                           .update_time = k_uptime_get()});
     }
 }
 

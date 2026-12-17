@@ -65,7 +65,7 @@ void zmk_trackballs_process_msgq(struct k_work *work) {
                                                            .dx = msg.dx,
                                                            .dy = msg.dy,
                                                            .dt = msg.dt,
-                                                           .update_time = k_uptime_get()}));
+                                                           .update_time = k_uptime_get()});
     }
 }
 
