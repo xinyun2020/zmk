@@ -66,8 +66,12 @@ static void mouse_tick_timer_handler(struct k_work *work) {
     zmk_hid_mouse_scroll_set(0, 0);
 
     LOG_DBG("Raising mouse tick event");
-    ZMK_EVENT_RAISE_PTR(
-        zmk_mouse_tick(move_speed, scroll_speed, move_config, scroll_config, &start_time));
+    raise_zmk_mouse_tick((struct zmk_mouse_tick){.max_move = move_speed,
+                                                 .max_scroll = scroll_speed,
+                                                 .move_config = move_config,
+                                                 .scroll_config = scroll_config,
+                                                 .start_time = &start_time,
+                                                 .timestamp = k_uptime_get()});
 
 #if IS_ENABLED(CONFIG_ZMK_USB_LOGGING)
     send_report_time = k_ticks_to_us_floor64(k_uptime_ticks());

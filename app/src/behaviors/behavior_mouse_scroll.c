@@ -27,7 +27,7 @@ static int on_keymap_binding_pressed(struct zmk_behavior_binding *binding,
     LOG_DBG("position %d keycode 0x%02X", event.position, binding->param1);
     const struct device *dev = device_get_binding(binding->behavior_dev);
     const struct mouse_config *config = dev->config;
-    return ZMK_EVENT_RAISE_PTR(zmk_mouse_scroll_state_changed_from_encoded(binding->param1, *config,
+    return raise_zmk_mouse_scroll_state_changed(zmk_mouse_scroll_state_changed_from_encoded(binding->param1, *config,
                                                                        true, event.timestamp));
 }
 
@@ -36,7 +36,7 @@ static int on_keymap_binding_released(struct zmk_behavior_binding *binding,
     LOG_DBG("position %d keycode 0x%02X", event.position, binding->param1);
     const struct device *dev = device_get_binding(binding->behavior_dev);
     const struct mouse_config *config = dev->config;
-    return ZMK_EVENT_RAISE_PTR(zmk_mouse_scroll_state_changed_from_encoded(binding->param1, *config,
+    return raise_zmk_mouse_scroll_state_changed(zmk_mouse_scroll_state_changed_from_encoded(binding->param1, *config,
                                                                        false, event.timestamp));
 }
 

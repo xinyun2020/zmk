@@ -60,8 +60,7 @@ void zmk_trackballs_process_msgq(struct k_work *work) {
     while (k_msgq_get(&zmk_trackballs_msgq, &msg, K_NO_WAIT) == 0) {
         LOG_INF("Process event from trackball_%d: dx: %d, dy: %d, dt: %d ms", msg.id, msg.dx,
                 msg.dy, msg.dt);
-        ZMK_EVENT_RAISE_PTR(
-            new_zmk_pd_raw_event((struct zmk_pd_raw_event){.type = TRACKBALL,
+        raise_zmk_pd_raw_event((struct zmk_pd_raw_event){.type = TRACKBALL,
                                                            .id = msg.id,
                                                            .dx = msg.dx,
                                                            .dy = msg.dy,

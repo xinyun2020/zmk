@@ -36,8 +36,7 @@ void zmk_slider_process_msgq(struct k_work *item) {
 
     while (k_msgq_get(&zmk_slider_msgq, &msg, K_NO_WAIT) == 0) {
         LOG_INF("Event from slider_%d: dPos: %d, dT: %d ms", msg.id, msg.dPos, msg.dT);
-        ZMK_EVENT_RAISE_PTR(
-            new_zmk_pd_raw_event((struct zmk_pd_raw_event){.type = SLIDER,
+        raise_zmk_pd_raw_event((struct zmk_pd_raw_event){.type = SLIDER,
                                                            .id = msg.id,
                                                            .dx = msg.dPos,
                                                            .dy = msg.dPos,
