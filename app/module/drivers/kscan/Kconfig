@@ -173,6 +173,10 @@ config ZMK_KSCAN_DEBOUNCE_RELEASE_MS
         Devicetree property, which defaults to 5 ms. Otherwise this overrides the
         debounce time for all key scan drivers to the chosen value.
 
+config ZMK_KSCAN_INIT_PRIORITY
+    int "Init priority for ZMK custom kscan drivers (cap1203)"
+    default 90
+
 endif
 
 endif # KSCAN
