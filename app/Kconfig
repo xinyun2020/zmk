@@ -367,6 +367,18 @@ endmenu # Display/LED Options
 
 rsource "src/pointing/Kconfig"
 
+menu "Mouse Options"
+
+rsource "src/mouse/Kconfig"
+
+endmenu
+
+menu "Point Device Options"
+
+rsource "src/point_device/Kconfig"
+
+endmenu
+
 menu "Power Management"
 
 config ZMK_BATTERY_REPORTING

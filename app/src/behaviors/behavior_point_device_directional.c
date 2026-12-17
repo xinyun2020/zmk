@@ -143,7 +143,7 @@ static inline int pd_dir_eager_mode(const struct behavior_point_device_direction
 
 static int on_pd_binding_triggered(struct zmk_behavior_binding *binding, int16_t dx, int16_t dy,
                                    int dt, int64_t timestamp) {
-    const struct device *dev = device_get_binding(binding->behavior_dev);
+    const struct device *dev = zmk_behavior_get_binding(binding->behavior_dev);
     const struct behavior_point_device_directional_config *cfg = dev->config;
     struct behavior_point_device_directional_data *data = dev->data;
 

@@ -187,15 +187,15 @@ int zmk_trackballs_endpoint_listener(const zmk_event_t *eh) {
     return ZMK_EV_EVENT_BUBBLE;
 }
 
-static void zmk_trackballs_init_item(const char *node, uint8_t i, uint8_t abs_i) {
-    LOG_INF("Init %s at index %d with trackball id %d", node, i, abs_i);
+static void zmk_trackballs_init_item(const struct device *dev, uint8_t i, uint8_t abs_i) {
+    LOG_INF("Init trackball %d at index %d", abs_i, i);
 
     // init item structure
-    trackballs[i].dev = device_get_binding(node);
+    trackballs[i].dev = dev;
     trackballs[i].id = abs_i;
 
     if (!trackballs[i].dev) {
-        LOG_WRN("Failed to find device for %s", node);
+        LOG_WRN("Failed to find device for trackball %d", abs_i);
         return;
     }
 
@@ -225,7 +225,7 @@ static void zmk_trackballs_init_item(const char *node, uint8_t i, uint8_t abs_i)
 }
 
 #define _TRACKBALL_INIT(node)                                                                      \
-    zmk_trackballs_init_item(DT_LABEL(node), local_index++, absolute_index++);
+    zmk_trackballs_init_item(DEVICE_DT_GET(node), local_index++, absolute_index++);
 #define TRACKBALL_INIT(idx, _i)                                                                    \
     COND_CODE_1(DT_NODE_HAS_STATUS(ZMK_KEYMAP_TRACKBALLS_BY_IDX(idx), okay),                       \
                 (_TRACKBALL_INIT(ZMK_KEYMAP_TRACKBALLS_BY_IDX(idx))), (absolute_index++;))

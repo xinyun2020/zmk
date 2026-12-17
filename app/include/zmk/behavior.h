@@ -20,6 +20,10 @@ struct zmk_behavior_binding {
     const char *behavior_dev;
     uint32_t param1;
     uint32_t param2;
+    // point-device bindings (trackball directional: 4 direction keycodes); the stock
+    // keymap table never sets these, so they stay zero for every non-pd behavior
+    uint32_t param3;
+    uint32_t param4;
 };
 
 struct zmk_behavior_binding_event {

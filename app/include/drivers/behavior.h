@@ -66,6 +66,8 @@ typedef int (*behavior_keymap_binding_callback_t)(struct zmk_behavior_binding *b
 typedef int (*behavior_sensor_keymap_binding_process_callback_t)(
     struct zmk_behavior_binding *binding, struct zmk_behavior_binding_event event,
     enum behavior_sensor_binding_process_mode mode);
+typedef int (*behavior_pd_keymap_binding_callback_t)(struct zmk_behavior_binding *binding,
+                                                     int16_t dx, int16_t dy, int dt, int64_t timestamp);
 typedef int (*behavior_sensor_keymap_binding_accept_data_callback_t)(
     struct zmk_behavior_binding *binding, struct zmk_behavior_binding_event event,
     const struct zmk_sensor_config *sensor_config, size_t channel_data_size,
@@ -88,6 +90,7 @@ __subsystem struct behavior_driver_api {
     behavior_keymap_binding_callback_t binding_released;
     behavior_sensor_keymap_binding_accept_data_callback_t sensor_binding_accept_data;
     behavior_sensor_keymap_binding_process_callback_t sensor_binding_process;
+    behavior_pd_keymap_binding_callback_t pd_binding_triggered;
 #if IS_ENABLED(CONFIG_ZMK_BEHAVIOR_METADATA)
     behavior_get_parameter_metadata_t get_parameter_metadata;
     const struct behavior_parameter_metadata *parameter_metadata;
@@ -381,6 +384,27 @@ static inline int z_impl_behavior_keymap_binding_released(struct zmk_behavior_bi
  * @retval 0 If successful.
  * @retval Negative errno code if failure.
  */
+__syscall int behavior_pd_keymap_binding_triggered(struct zmk_behavior_binding *binding,
+                                                   int16_t dx, int16_t dy, int dt, int64_t timestamp);
+
+static inline int z_impl_behavior_pd_keymap_binding_triggered(struct zmk_behavior_binding *binding,
+                                                              int16_t dx, int16_t dy, int dt,
+                                                              int64_t timestamp) {
+    const struct device *dev = zmk_behavior_get_binding(binding->behavior_dev);
+
+    if (dev == NULL) {
+        return -EINVAL;
+    }
+
+    const struct behavior_driver_api *api = (const struct behavior_driver_api *)dev->api;
+
+    if (api->pd_binding_triggered == NULL) {
+        return -ENOTSUP;
+    }
+
+    return api->pd_binding_triggered(binding, dx, dy, dt, timestamp);
+}
+
 __syscall int behavior_sensor_keymap_binding_accept_data(
     struct zmk_behavior_binding *binding, struct zmk_behavior_binding_event event,
     const struct zmk_sensor_config *sensor_config, size_t channel_data_size,
