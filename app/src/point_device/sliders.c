@@ -36,7 +36,7 @@ void zmk_slider_process_msgq(struct k_work *item) {
 
     while (k_msgq_get(&zmk_slider_msgq, &msg, K_NO_WAIT) == 0) {
         LOG_INF("Event from slider_%d: dPos: %d, dT: %d ms", msg.id, msg.dPos, msg.dT);
-        ZMK_EVENT_RAISE(
+        ZMK_EVENT_RAISE_PTR(
             new_zmk_pd_raw_event((struct zmk_pd_raw_event){.type = SLIDER,
                                                            .id = msg.id,
                                                            .dx = msg.dPos,
@@ -74,7 +74,7 @@ static void zmk_sliders_init_item(const struct device *dev, uint8_t abs_i) {
                 (zmk_sliders_init_item(DEVICE_DT_GET(ZMK_KEYMAP_SLIDERS_BY_IDX(idx)), idx);), (;))
 
 static int zmk_sliders_init(const struct device *_arg) {
-    UTIL_LISTIFY(ZMK_KEYMAP_SLIDERS_LEN, SLIDER_INIT, 0)
+    LISTIFY(ZMK_KEYMAP_SLIDERS_LEN, SLIDER_INIT, (), 0)
     return 0;
 }
 

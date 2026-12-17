@@ -74,6 +74,9 @@ struct zmk_event_subscription {
 
 #define ZMK_EVENT_RAISE(ev) zmk_event_manager_raise(&(ev).header)
 
+// pointer-style factories (pd/mouse port): ZMK_EVENT_RAISE_PTR(new_zmk_xxx(...))
+#define ZMK_EVENT_RAISE_PTR(ev) zmk_event_manager_raise(&((ev)->header))
+
 #define ZMK_EVENT_RAISE_AFTER(ev, mod)                                                             \
     zmk_event_manager_raise_after(&(ev).header, &zmk_listener_##mod)
 

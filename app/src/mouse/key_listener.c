@@ -66,7 +66,7 @@ static void mouse_tick_timer_handler(struct k_work *work) {
     zmk_hid_mouse_scroll_set(0, 0);
 
     LOG_DBG("Raising mouse tick event");
-    ZMK_EVENT_RAISE(
+    ZMK_EVENT_RAISE_PTR(
         zmk_mouse_tick(move_speed, scroll_speed, move_config, scroll_config, &start_time));
 
 #if IS_ENABLED(CONFIG_ZMK_USB_LOGGING)

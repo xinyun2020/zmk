@@ -41,7 +41,7 @@ struct trackballs_data_item {
                 (_TRACKBALL_ITEM(ZMK_KEYMAP_TRACKBALLS_BY_IDX(idx))), ())
 
 static struct trackballs_data_item trackballs[] = {
-    UTIL_LISTIFY(ZMK_KEYMAP_TRACKBALLS_LEN, TRACKBALL_ITEM, 0)};
+    LISTIFY(ZMK_KEYMAP_TRACKBALLS_LEN, TRACKBALL_ITEM, (, ), 0)};
 
 // msg structure
 typedef struct {
@@ -60,7 +60,7 @@ void zmk_trackballs_process_msgq(struct k_work *work) {
     while (k_msgq_get(&zmk_trackballs_msgq, &msg, K_NO_WAIT) == 0) {
         LOG_INF("Process event from trackball_%d: dx: %d, dy: %d, dt: %d ms", msg.id, msg.dx,
                 msg.dy, msg.dt);
-        ZMK_EVENT_RAISE(
+        ZMK_EVENT_RAISE_PTR(
             new_zmk_pd_raw_event((struct zmk_pd_raw_event){.type = TRACKBALL,
                                                            .id = msg.id,
                                                            .dx = msg.dx,
@@ -235,7 +235,7 @@ static int zmk_trackballs_init(const struct device *_arg) {
     int local_index = 0;
     int absolute_index = 0;
 
-    UTIL_LISTIFY(ZMK_KEYMAP_TRACKBALLS_LEN, TRACKBALL_INIT, 0)
+    LISTIFY(ZMK_KEYMAP_TRACKBALLS_LEN, TRACKBALL_INIT, (), 0)
     return 0;
 }
 
