@@ -12,7 +12,7 @@
 
 #pragma once
 
-#include <drivers/kscan_wrapper.h>
+#include <kscan_wrapper.h>
 
 #ifdef __cplusplus
 extern "C" {

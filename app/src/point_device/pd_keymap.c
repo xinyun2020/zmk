@@ -12,7 +12,7 @@
 
 #include <zephyr/device.h>
 #include <zephyr/devicetree.h>
-#include <zephyr/drivers/behavior.h>
+#include <drivers/behavior.h>
 
 #include <zephyr/logging/log.h>
 

@@ -13,7 +13,7 @@ LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 
 #include <zmk/point_device.h>
 #include <zmk/sliders.h>
-#include <zephyr/drivers/slider.h>
+#include <drivers/slider.h>
 #include <zmk/event_manager.h>
 #include <zmk/events/pd_raw_event.h>
 

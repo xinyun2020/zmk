@@ -7,7 +7,7 @@
 #define DT_DRV_COMPAT zmk_behavior_mouse_key_press
 
 #include <zephyr/device.h>
-#include <zephyr/drivers/behavior.h>
+#include <drivers/behavior.h>
 #include <zephyr/logging/log.h>
 
 #include <zmk/behavior.h>
