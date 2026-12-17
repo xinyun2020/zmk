@@ -34,13 +34,13 @@ LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
                               (DT_PHA_BY_IDX(layer, slider_bindings, idx, param1))),               \
         .param2 = COND_CODE_0(DT_PHA_HAS_CELL_AT_IDX(layer, slider_bindings, idx, param2), (0),    \
                               (DT_PHA_BY_IDX(layer, slider_bindings, idx, param2))),               \
-    },
+    }
 
 #define SLIDER_LAYER(node)                                                                         \
     COND_CODE_1(                                                                                   \
         DT_NODE_HAS_PROP(node, slider_bindings),                                                   \
         ({LISTIFY(DT_PROP_LEN(node, slider_bindings), _TRANSFORM_SLIDER_ENTRY, (, ), node)}),       \
-        ({})),
+        ({}))
 
 static struct zmk_behavior_binding zmk_slider_keymap[ZMK_KEYMAP_LAYERS_LEN]
                                                     [ZMK_KEYMAP_SLIDERS_LEN] = {
@@ -61,13 +61,13 @@ static struct zmk_behavior_binding zmk_slider_keymap[ZMK_KEYMAP_LAYERS_LEN]
                               (DT_PHA_BY_IDX(layer, trackball_bindings, idx, param3))),            \
         .param4 = COND_CODE_0(DT_PHA_HAS_CELL_AT_IDX(layer, trackball_bindings, idx, param4), (0), \
                               (DT_PHA_BY_IDX(layer, trackball_bindings, idx, param4))),            \
-    },
+    }
 
 #define TRACKBALL_LAYER(node)                                                                      \
     COND_CODE_1(                                                                                   \
         DT_NODE_HAS_PROP(node, trackball_bindings),                                                \
         ({LISTIFY(DT_PROP_LEN(node, trackball_bindings), _TRANSFORM_TRACKBALL_ENTRY, (, ), node)}), \
-        ({})),
+        ({}))
 
 static struct zmk_behavior_binding zmk_trackball_keymap[ZMK_KEYMAP_LAYERS_LEN]
                                                        [ZMK_KEYMAP_TRACKBALLS_LEN] = {
