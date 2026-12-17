@@ -4,16 +4,16 @@
  *  3. The processing of slider event is dispatched to listening processors, notably keymap
  */
 
-#include <devicetree.h>
-#include <init.h>
+#include <zephyr/devicetree.h>
+#include <zephyr/init.h>
 
-#include <logging/log.h>
+#include <zephyr/logging/log.h>
 
 LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 
 #include <zmk/point_device.h>
 #include <zmk/sliders.h>
-#include <drivers/slider.h>
+#include <zephyr/drivers/slider.h>
 #include <zmk/event_manager.h>
 #include <zmk/events/pd_raw_event.h>
 

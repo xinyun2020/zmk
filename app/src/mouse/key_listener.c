@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: MIT
  */
 
-#include <drivers/behavior.h>
-#include <logging/log.h>
+#include <zephyr/drivers/behavior.h>
+#include <zephyr/logging/log.h>
 
 LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 
