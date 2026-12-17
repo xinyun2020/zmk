@@ -12,7 +12,7 @@
 #include <zmk/event_manager.h>
 
 struct zmk_endpoint_selection_changed {
-    enum zmk_endpoint endpoint;
+    enum zmk_transport transport;
 };
 
 ZMK_EVENT_DECLARE(zmk_endpoint_selection_changed);
