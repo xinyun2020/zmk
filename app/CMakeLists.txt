@@ -30,17 +30,6 @@ target_sources_ifdef(CONFIG_ZMK_KSCAN_SIDEBAND_BEHAVIORS app PRIVATE src/kscan_s
 target_sources(app PRIVATE src/matrix_transform.c)
 target_sources(app PRIVATE src/physical_layouts.c)
 target_sources(app PRIVATE src/sensors.c)
-# point-device core (carkar): pmw3610 trackball + cap1203 slider event chain
-target_sources(app PRIVATE src/mouse/key_listener.c)
-target_sources(app PRIVATE src/mouse/main.c)
-target_sources(app PRIVATE src/mouse/tick_listener.c)
-target_sources(app PRIVATE src/point_device/main.c)
-target_sources(app PRIVATE src/point_device/sliders.c)
-target_sources(app PRIVATE src/events/pd_raw_event.c)
-target_sources(app PRIVATE src/events/mouse_button_state_changed.c)
-target_sources(app PRIVATE src/events/mouse_move_state_changed.c)
-target_sources(app PRIVATE src/events/mouse_tick.c)
-target_sources(app PRIVATE src/events/mouse_scroll_state_changed.c)
 target_sources_ifdef(CONFIG_ZMK_WPM app PRIVATE src/wpm.c)
 target_sources(app PRIVATE src/event_manager.c)
 target_sources_ifdef(CONFIG_ZMK_PM app PRIVATE src/pm.c)
@@ -77,18 +66,29 @@ if ((NOT CONFIG_ZMK_SPLIT) OR CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
   target_sources_ifdef(CONFIG_ZMK_BEHAVIOR_SENSOR_ROTATE_VAR app PRIVATE src/behaviors/behavior_sensor_rotate_var.c)
   target_sources_ifdef(CONFIG_ZMK_BEHAVIOR_SENSOR_ROTATE_COMMON app PRIVATE src/behaviors/behavior_sensor_rotate_common.c)
   target_sources_ifdef(CONFIG_ZMK_BEHAVIOR_MOUSE_KEY_PRESS app PRIVATE src/behaviors/behavior_mouse_key_press.c)
-  # pd/mouse behaviors self-gate on DT compat (zmk,behavior-point-device-* /
-  # zmk,behavior-mouse-* nodes only exist in carkar keymaps) - never gate these
-  # on a Kconfig ifdef: silent no-compile is how the event chain got orphaned
-  target_sources(app PRIVATE src/behaviors/behavior_mouse_move.c)
-  target_sources(app PRIVATE src/behaviors/behavior_mouse_scroll.c)
-  target_sources(app PRIVATE src/behaviors/behavior_point_device_incremental.c)
-  target_sources(app PRIVATE src/behaviors/behavior_point_device_directional.c)
-  target_sources_ifdef(CONFIG_ZMK_POINT_DEVICE app PRIVATE src/point_device/pd_keymap.c)
-  target_sources_ifdef(CONFIG_ZMK_POINT_DEVICE app PRIVATE src/events/pd_position_state_changed.c)
-  target_sources_ifdef(CONFIG_ZMK_POINT_DEVICE app PRIVATE src/events/pd_scroll_state_changed.c)
-  target_sources_ifdef(CONFIG_ZMK_POINT_DEVICE app PRIVATE src/point_device/pd_listener.c)
-  target_sources_ifdef(CONFIG_ZMK_POINT_DEVICE app PRIVATE src/point_device/trackballs.c)
+  if (CONFIG_ZMK_POINT_DEVICE AND CONFIG_ZMK_POINTING)
+    target_sources(app PRIVATE
+      src/mouse/key_listener.c
+      src/mouse/main.c
+      src/mouse/tick_listener.c
+      src/events/mouse_button_state_changed.c
+      src/events/mouse_move_state_changed.c
+      src/events/mouse_scroll_state_changed.c
+      src/events/mouse_tick.c
+      src/behaviors/behavior_mouse_move.c
+      src/behaviors/behavior_mouse_scroll.c
+      src/behaviors/behavior_point_device_incremental.c
+      src/behaviors/behavior_point_device_directional.c
+      src/events/pd_raw_event.c
+      src/events/pd_position_state_changed.c
+      src/events/pd_scroll_state_changed.c
+      src/point_device/main.c
+      src/point_device/pd_keymap.c
+      src/point_device/pd_listener.c
+    )
+    target_sources_ifdef(CONFIG_ZMK_SLIDERS app PRIVATE src/point_device/sliders.c)
+    target_sources_ifdef(CONFIG_ZMK_TRACKBALLS app PRIVATE src/point_device/trackballs.c)
+  endif()
   target_sources_ifdef(CONFIG_ZMK_BEHAVIOR_STUDIO_UNLOCK app PRIVATE src/behaviors/behavior_studio_unlock.c)
   target_sources_ifdef(CONFIG_ZMK_BEHAVIOR_INPUT_TWO_AXIS app PRIVATE src/behaviors/behavior_input_two_axis.c)
   target_sources(app PRIVATE src/combo.c)

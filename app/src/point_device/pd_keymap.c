@@ -157,12 +157,16 @@ static int pd_keymap_listener(const zmk_event_t *eh) {
     }
 
     switch (pd_ev->type) {
+#if ZMK_KEYMAP_HAS_SLIDERS
     case SLIDER:
         return zmk_keymap_slider_triggered(pd_ev->id, pd_ev->dx, pd_ev->dy, pd_ev->dt,
                                            pd_ev->update_time);
+#endif
+#if ZMK_KEYMAP_HAS_TRACKBALLS
     case TRACKBALL:
         return zmk_keymap_trackball_triggered(pd_ev->id, pd_ev->dx, pd_ev->dy, pd_ev->dt,
                                               pd_ev->update_time);
+#endif
     default:
         return ZMK_EV_EVENT_BUBBLE;
     }
