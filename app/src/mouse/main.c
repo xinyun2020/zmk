@@ -28,3 +28,6 @@ int zmk_mouse_init() {
 #endif
     return 0;
 }
+
+// Queue must start before APPLICATION-level producers submit to it.
+SYS_INIT(zmk_mouse_init, POST_KERNEL, 50);

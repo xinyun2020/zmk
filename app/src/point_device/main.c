@@ -30,3 +30,6 @@ int zmk_pd_init() {
 #endif
     return 0;
 }
+
+// Queue must start before APPLICATION-level producers (sliders.c, trackballs.c) submit to it.
+SYS_INIT(zmk_pd_init, POST_KERNEL, 50);
