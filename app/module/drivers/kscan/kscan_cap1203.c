@@ -590,8 +590,8 @@ static struct kscan_slider_api kscan_cap1203_slider_api = {
     };                                                                                             \
     static struct kscan_cap1203_data kscan_cap1203_data_##index;                                   \
     DEVICE_DT_INST_DEFINE(index, kscan_cap1203_init, NULL, &kscan_cap1203_data_##index,            \
-                          &kscan_cap1203_config_##index, APPLICATION,                              \
-                          CONFIG_ZMK_KSCAN_INIT_PRIORITY, &(kscan_cap1203_slider_api.kscan_api));
+                          &kscan_cap1203_config_##index, POST_KERNEL,                              \
+                          CONFIG_ZMK_KSCAN_CAP1203_INIT_PRIORITY, &(kscan_cap1203_slider_api.kscan_api));
 #else // pure button mode
 static const struct kscan_driver_api kscan_cap1203_driver_api = {
     .config = kscan_cap1203_configure,

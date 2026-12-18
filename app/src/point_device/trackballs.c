@@ -13,7 +13,7 @@ LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 #include <zmk/endpoints.h>
 #include <zmk/event_manager.h>
 #include <zmk/events/pd_raw_event.h>
-#include <zmk/events/endpoint_selection_changed.h>
+#include <zmk/events/endpoint_changed.h>
 
 #if ZMK_KEYMAP_HAS_TRACKBALLS
 
@@ -219,8 +219,6 @@ static void zmk_trackballs_init_item(const struct device *dev, uint8_t i, uint8_
         return;
     }
 
-    // init the polling parameters
-    zmk_trackballs_endpoint_listener(NULL);
 }
 
 #define _TRACKBALL_INIT(node)                                                                      \
@@ -229,7 +227,8 @@ static void zmk_trackballs_init_item(const struct device *dev, uint8_t i, uint8_
     COND_CODE_1(DT_NODE_HAS_STATUS(ZMK_KEYMAP_TRACKBALLS_BY_IDX(idx), okay),                       \
                 (_TRACKBALL_INIT(ZMK_KEYMAP_TRACKBALLS_BY_IDX(idx))), (absolute_index++;))
 
-static int zmk_trackballs_init(const struct device *_arg) {
+static int zmk_trackballs_init(void) {
+    zmk_trackballs_endpoint_listener(NULL);
     LOG_INF("Init trackballs ...");
     int local_index = 0;
     int absolute_index = 0;
@@ -241,6 +240,6 @@ static int zmk_trackballs_init(const struct device *_arg) {
 SYS_INIT(zmk_trackballs_init, APPLICATION, CONFIG_APPLICATION_INIT_PRIORITY);
 
 ZMK_LISTENER(zmk_trackballs, zmk_trackballs_endpoint_listener)
-ZMK_SUBSCRIPTION(zmk_trackballs, zmk_endpoint_selection_changed)
+ZMK_SUBSCRIPTION(zmk_trackballs, zmk_endpoint_changed)
 
 #endif

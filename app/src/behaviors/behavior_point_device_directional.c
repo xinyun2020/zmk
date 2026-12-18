@@ -218,8 +218,8 @@ static const struct behavior_driver_api behavior_point_device_directional_driver
         .flavor = DT_ENUM_IDX(DT_DRV_INST(n), flavor),                                             \
         .step_size = DT_INST_PROP(n, step_size),                                                   \
     };                                                                                             \
-    DEVICE_DT_INST_DEFINE(n, behavior_point_device_directional_init, NULL,                         \
-                          &behavior_pd_dir_data_##n, &behavior_pd_dir_config_##n, APPLICATION,     \
+    BEHAVIOR_DT_INST_DEFINE(n, behavior_point_device_directional_init, NULL,                         \
+                          &behavior_pd_dir_data_##n, &behavior_pd_dir_config_##n, POST_KERNEL,     \
                           CONFIG_KERNEL_INIT_PRIORITY_DEFAULT,                                     \
                           &behavior_point_device_directional_driver_api);
 

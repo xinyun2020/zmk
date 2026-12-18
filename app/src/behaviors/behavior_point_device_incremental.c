@@ -115,9 +115,9 @@ static const struct behavior_driver_api behavior_point_device_incremental_driver
         .smoothing = DT_INST_PROP(n, smoothing),                                                   \
     };                                                                                             \
     static struct behavior_point_device_incremental_data behavior_pd_incr_data_##n;                \
-    DEVICE_DT_INST_DEFINE(n, behavior_point_device_incremental_init, NULL,                         \
+    BEHAVIOR_DT_INST_DEFINE(n, behavior_point_device_incremental_init, NULL,                         \
                           &behavior_pd_incr_data_##n, &behavior_pd_incr_config_##n,                \
-                          APPLICATION, CONFIG_KERNEL_INIT_PRIORITY_DEFAULT,                      \
+                          POST_KERNEL, CONFIG_KERNEL_INIT_PRIORITY_DEFAULT,                      \
                           &behavior_point_device_incremental_driver_api);
 
 DT_INST_FOREACH_STATUS_OKAY(KP_INST)
