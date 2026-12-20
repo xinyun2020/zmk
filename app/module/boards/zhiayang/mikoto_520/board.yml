@@ -1,0 +1,5 @@
+board:
+  name: mikoto_520
+  vendor: zhiayang
+  socs:
+    - name: nrf52840
