@@ -21,14 +21,14 @@ struct zmk_mouse_scroll_state_changed {
 
 ZMK_EVENT_DECLARE(zmk_mouse_scroll_state_changed);
 
-static inline struct zmk_mouse_scroll_state_changed_event *
+static inline struct zmk_mouse_scroll_state_changed
 zmk_mouse_scroll_state_changed_from_encoded(uint32_t encoded, struct mouse_config config,
                                             bool pressed, int64_t timestamp) {
     struct vector2d max_speed = (struct vector2d){
-        .x = SCROLL_HOR_DECODE(encoded),
-        .y = SCROLL_VERT_DECODE(encoded),
+        .x = MOVE_X_DECODE(encoded),
+        .y = MOVE_Y_DECODE(encoded),
     };
 
-    return new_zmk_mouse_scroll_state_changed((struct zmk_mouse_scroll_state_changed){
-        .max_speed = max_speed, .config = config, .state = pressed, .timestamp = timestamp});
+    return (struct zmk_mouse_scroll_state_changed){
+        .max_speed = max_speed, .config = config, .state = pressed, .timestamp = timestamp};
 }

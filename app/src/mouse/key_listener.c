@@ -77,7 +77,7 @@ static void mouse_tick_timer_handler(struct k_work *work) {
     send_report_time = k_ticks_to_us_floor64(k_uptime_ticks());
 #endif
 
-    zmk_endpoints_send_mouse_report();
+    zmk_endpoint_send_mouse_report();
 
 #if IS_ENABLED(CONFIG_ZMK_USB_LOGGING)
     time_buffer = k_ticks_to_us_floor64(k_uptime_ticks());
@@ -145,13 +145,13 @@ static void listener_mouse_scroll_released(const struct zmk_mouse_scroll_state_c
 static void listener_mouse_button_pressed(const struct zmk_mouse_button_state_changed *ev) {
     LOG_DBG("buttons: 0x%02X", ev->buttons);
     zmk_hid_mouse_buttons_press(ev->buttons);
-    zmk_endpoints_send_mouse_report();
+    zmk_endpoint_send_mouse_report();
 }
 
 static void listener_mouse_button_released(const struct zmk_mouse_button_state_changed *ev) {
     LOG_DBG("buttons: 0x%02X", ev->buttons);
     zmk_hid_mouse_buttons_release(ev->buttons);
-    zmk_endpoints_send_mouse_report();
+    zmk_endpoint_send_mouse_report();
 }
 
 int mouse_listener(const zmk_event_t *eh) {
