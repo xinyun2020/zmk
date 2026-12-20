@@ -161,7 +161,7 @@ int zmk_trackballs_endpoint_listener(const zmk_event_t *eh) {
     LOG_INF("Update polling parameters based on current endpoint");
 
     // update polling parameters
-    switch (zmk_endpoints_selected().transport) {
+    switch (zmk_endpoint_get_selected().transport) {
 #if IS_ENABLED(CONFIG_ZMK_USB)
     case ZMK_TRANSPORT_USB: {
         max_poll_count =

@@ -42,7 +42,7 @@ static void pd_process_msgq(struct k_work *work) {
                                           CLAMP(msg.y, INT8_MIN, INT8_MAX));
         }
 
-        zmk_endpoints_send_mouse_report();
+        zmk_endpoint_send_mouse_report();
     }
 }
 

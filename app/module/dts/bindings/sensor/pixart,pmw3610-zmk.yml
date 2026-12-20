@@ -3,7 +3,7 @@
 description: |
   Sensor driver for the pixart PMW3610 optical mouse sensor
 
-compatible: "pixart,pmw3610"
+compatible: "pixart,pmw3610-zmk"
 
 include: spi-device.yaml
 
